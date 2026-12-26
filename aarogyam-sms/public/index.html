@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AAROGYAM – Hospital Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f5;--surface:#fff;--ink:#14282b;--muted:#5d7377;--line:#dbe5e3;--brand:#0c5c5a;--brand-d:#08403f;--tint:#e3f1ee;--gold:#c98a12;--ok:#1b7a4b;--warn:#b86e00;--bad:#b3261e;--shadow:0 1px 2px rgba(12,60,58,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1819;--surface:#142526;--ink:#e6f0ee;--muted:#8fa8aa;--line:#24393a;--brand:#4fb5ae;--brand-d:#7fd0ca;--tint:#173535;--gold:#e0a93d;--ok:#52c58a;--warn:#e5a23a;--bad:#f0877f}}
+:root[data-theme="dark"]{--bg:#0d1819;--surface:#142526;--ink:#e6f0ee;--muted:#8fa8aa;--line:#24393a;--brand:#4fb5ae;--brand-d:#7fd0ca;--tint:#173535;--gold:#e0a93d;--ok:#52c58a;--warn:#e5a23a;--bad:#f0877f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;display:flex;min-height:100vh}
+h1,h2,h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+aside{width:236px;background:var(--brand-d);color:#e8f5f3;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+:root[data-theme="dark"] aside,:root:not([data-theme="light"]) aside{--x:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) aside{background:#0a2223;color:#e6f0ee}}
+:root[data-theme="dark"] aside{background:#0a2223;color:#e6f0ee}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}
+.logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;flex-shrink:0}
+.brand b{font:700 21px Fraunces,serif;letter-spacing:.04em;display:block;line-height:1.1}.brand small{opacity:.75;font-size:12px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:inherit;opacity:.85;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:500}
+nav button:hover{background:rgba(255,255,255,.1);opacity:1}
+nav button.on{background:#fff;color:#08403f;opacity:1;font-weight:600}
+nav svg{width:18px;height:18px;flex-shrink:0}
+.side-foot{margin-top:auto;font-size:12px;opacity:.75;padding:0 10px}
+.side-foot button{margin-top:8px;background:rgba(255,255,255,.12);border:0;color:inherit;padding:6px 10px;border-radius:6px;cursor:pointer}
+main{flex:1;min-width:0;padding:26px 32px 48px;max-width:1180px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h2{font-size:28px}.top p{margin:2px 0 0;color:var(--muted)}
+.clock{text-align:right;color:var(--muted);font-size:13px}.clock b{display:block;font-size:20px;color:var(--ink);font-weight:600}
+.view{display:none}.view.on{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:18px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;border-left:4px solid var(--brand)}
+.stat:nth-child(2){border-left-color:var(--gold)}.stat:nth-child(3){border-left-color:var(--ok)}.stat:nth-child(4){border-left-color:var(--bad)}
+.stat b{font:700 30px Fraunces,serif;display:block;line-height:1.1}.stat span{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:70px;resize:vertical}
+.btn{background:var(--brand);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:600;cursor:pointer}
+:root[data-theme="dark"] .btn{color:#08201f}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#08201f}}
+.btn:hover{filter:brightness(1.1)}.btn.ghost{background:var(--tint);color:var(--brand-d)}
+.sm{padding:5px 10px;font-size:12.5px;border-radius:6px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.sm:hover{background:var(--tint)}.sm.del{color:var(--bad)}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--tint);color:var(--brand-d)}
+.pill.w{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}.pill.o{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.pill.e{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.tools input,.tools select{max-width:260px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.doc .av{width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--brand-d);display:grid;place-items:center;font:700 16px Fraunces,serif;margin-bottom:10px}
+.doc h3{font-size:17px}.doc p{margin:2px 0;color:var(--muted);font-size:13.5px}
+.doc .q{margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.hero{background:linear-gradient(135deg,var(--brand-d),var(--brand));color:#fff;border-radius:14px;padding:30px;margin-bottom:18px}
+.hero h3{font-size:26px;margin-bottom:8px}.hero p{margin:0;max-width:560px;opacity:.92}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.info .card h3{font-size:16px;margin-bottom:8px}.info ul{margin:0;padding-left:18px;color:var(--muted)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:8px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:none}
+#pslip{display:none}
+#pslip .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #08403f;padding-bottom:8px}
+#pslip .pb{font:700 26px Georgia,serif;color:#08403f;letter-spacing:.04em}
+#pslip .po{border:2px solid #000;padding:4px 14px;text-align:center;font-size:11px}#pslip .po b{display:block;font-size:26px}
+#pslip .pt{text-align:center;margin:12px 0 8px;font:700 15px Arial,sans-serif;letter-spacing:.08em}
+#pslip table{width:100%;border-collapse:collapse}#pslip td{border:1px solid #999;padding:6px 8px;color:#000}
+#pslip td.l{width:34%;font-weight:700;background:#eef3f2}
+#pslip .pn{font-size:12px;margin:12px 0;padding-left:18px}
+#pslip .pf{display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;font-size:12px}#pslip .pf span:first-child{border-top:1px solid #000;padding-top:4px;width:180px}
+@media print{body>*:not(#pslip){display:none!important}body{display:block;background:#fff}#pslip{display:block;color:#000;font:14px/1.5 Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A5;margin:10mm}}
+.qs{display:flex;gap:10px;align-items:center;flex:1;justify-content:center;max-width:540px}.qs input{max-width:320px}
+@media (max-width:900px){.qs{max-width:none;width:100%;order:3}.qs input{max-width:none}}
+.modal{position:fixed;inset:0;background:rgba(5,20,20,.55);display:none;place-items:center;z-index:20;padding:16px}.modal.on{display:grid}
+.mq{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.mq:last-child{border:0}
+@media (max-width:900px){
+body{flex-direction:column}
+aside{width:100%;height:auto;position:sticky;top:0;z-index:5;flex-direction:row;align-items:center;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));overflow-x:auto}
+:root{padding-top:0}
+.brand{padding:0 8px 0 0}.brand small,.side-foot{display:none}
+nav{display:flex;gap:4px}nav button{white-space:nowrap;padding:8px 10px}
+main{padding:18px 16px 40px}.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="18" rx="1.5" fill="#0c5c5a"/><rect x="3" y="9" width="18" height="6" rx="1.5" fill="#0c5c5a"/><circle cx="12" cy="12" r="2" fill="#c98a12"/></svg></div>
+    <div><b>AAROGYAM</b><small>Hospital Management</small></div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="side-foot">Reception Desk<br><small>Alt+N new patient<br>Alt+Q queue · / search</small><br><button id="theme" type="button">Switch theme</button></div>
+</aside>
+
+<main>
+  <div class="top">
+    <div><h2 id="title"></h2><p id="sub"></p></div>
+    <div class="qs"><input id="gs" type="search" placeholder="Search patient + Enter  ( / )" aria-label="Quick search"><button class="btn" type="button" data-go="register">+ New patient</button></div>
+    <div class="clock"><b id="time"></b><span id="date"></span></div>
+  </div>
+
+  <section class="view" id="v-dashboard">
+    <div class="hero"><h3>Welcome to AAROGYAM</h3><p>Register new patients, assign them to doctors and keep today's queue moving from one screen.</p>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" style="background:#fff;color:#08403f" data-go="register">Register patient</button><button class="btn" style="background:rgba(255,255,255,.18)" data-go="assign">Assign to doctor</button></div></div>
+    <div class="stats" id="stats"></div>
+    <div class="grid2">
+      <div class="card"><h3>Doctor-wise queue today</h3><div id="queue"></div></div>
+      <div class="card"><h3>Recent registrations</h3><div id="recent"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-register">
+    <div class="card"><h3>New patient details</h3>
+    <form id="pform">
+      <div class="row"><div><label for="pn">Full name *</label><input id="pn" required></div>
+      <div><label for="pa">Age *</label><input id="pa" type="number" min="0" max="120" required></div>
+      <div><label for="pg">Gender *</label><select id="pg" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div></div>
+      <div class="row"><div><label for="pp">Phone number *</label><input id="pp" type="tel" pattern="[0-9+ \-]{7,15}" required></div>
+      <div><label for="pb">Blood group</label><select id="pb"><option value="">Unknown</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+      <div><label for="pe">Emergency contact</label><input id="pe" type="tel" placeholder="Name / phone"></div></div>
+      <div class="row"><div><label for="pad">Address</label><input id="pad"></div>
+      <div><label for="pt">Visit type</label><select id="pt"><option>OPD</option><option>Emergency</option><option>Admission</option></select></div>
+      <div><label for="pd">Assign doctor</label><select id="pd"></select><small id="dhint" style="display:block;margin-top:5px"></small></div></div>
+      <div style="margin-bottom:16px"><label for="pc">Complaint / symptoms</label><textarea id="pc"></textarea></div>
+      <button class="btn" type="submit">Save patient</button> <button class="btn ghost" type="reset">Clear form</button>
+    </form></div>
+  </section>
+
+  <section class="view" id="v-patients">
+    <div class="card">
+      <div class="tools"><input id="ps" type="search" placeholder="Search by name, ID or phone" aria-label="Search patients"><select id="pf" aria-label="Filter by status"><option value="">All statuses</option><option>Waiting</option><option>In consultation</option><option>Completed</option><option>Unassigned</option></select></div>
+      <div class="wrap"><table><thead><tr><th>ID</th><th>Patient</th><th>Phone</th><th>Visit</th><th>Doctor</th><th>Status</th><th>Actions</th></tr></thead><tbody id="ptb"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-assign">
+    <div class="card"><h3>Assign patient to a doctor</h3>
+    <form id="aform"><div class="row"><div><label for="ap">Patient *</label><select id="ap" required></select></div>
+      <div><label for="ad">Doctor *</label><select id="ad" required></select><small id="ahint" style="display:block;margin-top:5px"></small></div>
+      <div><label for="adt">Date *</label><input id="adt" type="date" required></div>
+      <div><label for="atm">Time *</label><input id="atm" type="time" required></div></div>
+      <button class="btn" type="submit">Confirm appointment</button></form></div>
+    <div class="card" style="margin-top:18px"><h3>Appointments</h3><div class="wrap"><table><thead><tr><th>Token</th><th>Patient</th><th>Doctor</th><th>Date &amp; time</th><th>Status</th></tr></thead><tbody id="atb"></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="v-doctors">
+    <div class="card"><h3>Add a doctor</h3>
+    <form id="dform"><div class="row"><div><label for="dn">Doctor name *</label><input id="dn" required placeholder="Dr. Full Name"></div>
+      <div><label for="ds">Specialization *</label><input id="ds" required placeholder="e.g. Cardiologist"></div>
+      <div><label for="dq">Qualification</label><input id="dq" placeholder="e.g. MBBS, MD"></div></div>
+      <div class="row"><div><label for="dp">Phone</label><input id="dp" type="tel"></div>
+      <div><label for="dt">Timings</label><input id="dt" placeholder="e.g. 10:00 AM – 2:00 PM"></div>
+      <div><label for="dr">Room / OPD no.</label><input id="dr"></div></div>
+      <button class="btn" type="submit">Add doctor</button></form></div>
+    <div class="dgrid" id="dgrid"></div>
+  </section>
+
+  <section class="view" id="v-queue"><div class="tools"><input id="qd" type="date" aria-label="Date" style="max-width:180px"><button class="btn ghost" type="button" id="qprint">Print list</button></div><div id="qbody"></div></section>
+  <section class="view" id="v-reports"><div class="stats" id="rstats"></div><div class="grid2"><div class="card"><h3>Export and backup</h3><p style="color:var(--muted);margin-top:0">Records are saved in this browser only. Download a backup regularly.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rcsv" type="button">Download patients (CSV)</button><button class="btn ghost" id="rbak" type="button">Backup all data</button><label class="btn ghost" style="margin:0;display:inline-block;cursor:pointer">Restore backup<input id="rres" type="file" accept=".json" hidden></label></div></div><div class="card"><h3>Visit types today</h3><div id="rtypes"></div></div></div></section>
+  <section class="view" id="v-about">
+    <div class="card"><h3>AAROGYAM Multispeciality Hospital</h3>
+      <p style="margin:0;color:var(--muted);max-width:680px">AAROGYAM means good health. We provide round-the-clock emergency care, outpatient consultation and inpatient treatment with a focus on clear communication and short waiting times.</p></div>
+    <div class="info">
+      <div class="card"><h3>Contact</h3><ul><li>Main Road, Your City, State – 000000</li><li>Reception: +91 00000 00000</li><li>Ambulance: 108 / +91 00000 00001</li><li>info@aarogyam.example</li></ul></div>
+      <div class="card"><h3>Timings</h3><ul><li>Emergency: 24 hours, every day</li><li>OPD: 9:00 AM – 5:00 PM (Mon–Sat)</li><li>Visiting hours: 4:00 PM – 6:00 PM</li><li>Pharmacy &amp; lab: 24 hours</li></ul></div>
+      <div class="card"><h3>Departments</h3><ul><li>General Medicine</li><li>Cardiology</li><li>Orthopaedics</li><li>Paediatrics</li><li>Gynaecology &amp; Obstetrics</li><li>ENT, Dermatology, Ophthalmology</li></ul></div>
+      <div class="card"><h3>Facilities</h3><ul><li>100 beds with ICU &amp; NICU</li><li>2 modular operation theatres</li><li>Digital X-ray, CT, ultrasound</li><li>In-house pharmacy and pathology lab</li><li>Cashless insurance desk</li></ul></div>
+    </div>
+  </section>
+</main>
+<div class="modal" id="modal"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mh" style="width:100%;max-width:480px"><h3 id="mh">Message to patient</h3><p id="mto" style="margin:-6px 0 12px;color:var(--muted)"></p><label for="mt">Message (you can edit before sending)</label><textarea id="mt" style="min-height:140px"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn" id="msms" style="text-decoration:none" href="#">Send SMS</a><a class="btn" id="mwa" style="text-decoration:none;background:#1b7a4b;color:#fff" href="#" target="_blank" rel="noopener">Send WhatsApp</a><button class="btn" id="msend" type="button" hidden>Send now (auto SMS)</button><button class="btn" id="mprint" type="button">Print slip</button><button class="btn ghost" id="mslip" type="button">OPD slip image</button><button class="btn ghost" id="mcopy" type="button">Copy</button><button class="btn ghost" id="mclose" type="button">Close</button></div></div></div>
+<div class="modal" id="smodal"><div class="card" role="dialog" aria-modal="true" aria-labelledby="sh" style="width:100%;max-width:460px;max-height:92vh;overflow:auto"><h3 id="sh">OPD slip</h3><img id="simg" alt="OPD slip" style="width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0 12px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="sshare" type="button">Share image</button><a class="btn" id="sdl" style="text-decoration:none" href="#" download="opd.png">Download image</a><a class="btn" id="swa" style="text-decoration:none;background:#1b7a4b;color:#fff" href="#" target="_blank" rel="noopener">Open WhatsApp chat</a><button class="btn" id="sprint" type="button">Print slip</button><button class="btn ghost" id="sclose" type="button">Close</button></div><small style="display:block;margin-top:10px;color:var(--muted)">Download the image, then attach it in the WhatsApp chat. On a phone, Share image lets you pick WhatsApp directly. If download does not start, press and hold (or right-click) the image and save it.</small></div></div>
+<div id="pslip"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=()=>{try{localStorage.setItem('aar2_doctors',JSON.stringify(doctors));localStorage.setItem('aar2_patients',JSON.stringify(patients))}catch(e){}};
+let doctors=load('aar2_doctors',[]);
+let patients=load('aar2_patients',[]);
+function msgText(p){const d=p.appt&&doc(p.appt.doctorId);let t=`Hello ${p.name}, welcome to AAROGYAM Hospital. Your Patient ID is ${p.id} (OPD No. ${opdS(p)}).`;if(d)t+=` Your appointment is with ${d.name} (${d.spec})${d.room?', '+d.room:''} on ${p.appt.date} at ${p.appt.time}. Token no: ${p.appt.token}.`;else t+=' A doctor will be assigned to you shortly.';return t+' Please carry this ID on every visit. Wishing you good health.'}
+let smsOn=false;
+fetch('/api/health').then(r=>r.ok?r.json():{}).then(j=>{smsOn=!!j.sms;$('#msend').hidden=!smsOn}).catch(()=>{});
+async function sendSms(p){const d=p.appt&&doc(p.appt.doctorId);const r=await fetch('/api/sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:p.phone,name:p.name,id:p.id,doctor:d?d.name:'',slot:p.appt?p.appt.date+' '+p.appt.time+' Token '+p.appt.token:''})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'SMS failed')}
+async function notify(p){if(!smsOn)return openMsg(p);try{await sendSms(p);toast('SMS sent to '+p.phone);openSlip(p)}catch(e){toast(e.message);openMsg(p)}}
+function printSlip(p){const d=p.appt&&doc(p.appt.doctorId),a=p.appt,r=(l,v)=>`<tr><td class="l">${l}</td><td>${esc(v||'-')}</td></tr>`;
+$('#pslip').innerHTML=`<div class="ph"><div><b class="pb">AAROGYAM</b><div>Multispeciality Hospital</div><small>Main Road, Your City &middot; Reception: +91 00000 00000</small></div><div class="po">OPD No<b>${opdS(p)}</b></div></div><h3 class="pt">OPD REGISTRATION SLIP</h3><table>${r('Patient name',p.name)}${r('Patient ID',p.id)}${r('Age / Gender',p.age+' yrs / '+p.gender)}${r('Phone',p.phone)}${r('Blood group',p.blood)}${r('Address',p.address)}${r('Visit type',p.type)}${r('Complaint',p.complaint)}${r('Doctor',d?d.name+(d.spec?' ('+d.spec+')':''):'To be assigned')}${r('Room / OPD',d&&d.room)}${r('Appointment',a?a.date+'  '+a.time:'')}${r('Token no',a?'#'+a.token:'')}${r('Registered on',p.date)}</table><ul class="pn"><li>Please keep this slip and show it at the reception and at the doctor's room.</li><li>Quote the Patient ID on every visit.</li></ul><div class="pf"><span>Reception signature</span><span>Printed ${esc(new Date().toLocaleString())}</span></div>`;
+window.print()}
+function opdS(p){return p.opd?String(p.opd).padStart(3,'0'):'---'}
+let slipBlob=null;
+function openSlip(p){cur=p;const d=p.appt&&doc(p.appt.doctorId),c=document.createElement('canvas');c.width=800;c.height=820;const x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,800,820);x.fillStyle='#08403f';x.fillRect(0,0,800,130);
+x.fillStyle='#fff';x.font='bold 46px Georgia,serif';x.fillText('AAROGYAM',40,68);x.font='21px Arial,sans-serif';x.fillText('Multispeciality Hospital  |  OPD Slip',40,104);
+x.fillStyle='#c98a12';x.fillRect(570,24,190,82);x.fillStyle='#fff';x.font='16px Arial,sans-serif';x.fillText('OPD NO',590,50);x.font='bold 38px Arial,sans-serif';x.fillText(opdS(p),590,92);
+const rows=[['PATIENT',p.name],['PATIENT ID',p.id],['AGE / GENDER',p.age+' yrs / '+p.gender],['DOCTOR',d?d.name+(d.spec?' ('+d.spec+')':''):'To be assigned'],['ROOM / OPD',d&&d.room?d.room:'-'],['DATE & TIME',p.appt?p.appt.date+'   '+p.appt.time:'-'],['TOKEN NO',p.appt?'#'+p.appt.token:'-']];
+rows.forEach((r,i)=>{const y=180+i*80;x.fillStyle='#5d7377';x.font='16px Arial,sans-serif';x.fillText(r[0],40,y);x.fillStyle='#14282b';let s=30;do{x.font='bold '+s+'px Arial,sans-serif';s--}while(x.measureText(r[1]).width>720&&s>14);x.fillText(r[1],40,y+38);x.fillStyle='#dbe5e3';x.fillRect(40,y+54,720,2)});
+x.fillStyle='#5d7377';x.font='18px Arial,sans-serif';x.fillText('Please show this slip at the reception desk. Wishing you good health.',40,770);
+x.fillStyle='#08403f';x.fillRect(0,800,800,20);
+const u=c.toDataURL('image/png');$('#simg').src=u;c.toBlob(b=>slipBlob=b);$('#sdl').href=u;$('#sdl').download='OPD-'+p.id+'.png';
+const dg=p.phone.replace(/\D/g,''),wa=dg.length===10?'91'+dg:dg;$('#swa').href='https://wa.me/'+wa+'?text='+encodeURIComponent('Hello '+p.name+', your OPD slip from AAROGYAM Hospital is attached.');
+$('#smodal').classList.add('on')}
+function closeSlip(){$('#smodal').classList.remove('on')}
+let cur=null;
+function updLinks(){const raw=cur.phone.replace(/[^\d+]/g,''),dg=raw.replace(/\D/g,''),wa=dg.length===10?'91'+dg:dg,sms=dg.length===10?'+91'+dg:raw,t=encodeURIComponent($('#mt').value);$('#msms').href='sms:'+sms+'?body='+t;$('#mwa').href='https://wa.me/'+wa+'?text='+t}
+function openMsg(p){cur=p;$('#mt').value=msgText(p);$('#mto').textContent='To: '+p.name+' · '+p.phone;updLinks();$('#modal').classList.add('on');$('#mt').focus()}
+function closeMsg(){$('#modal').classList.remove('on')}
+const views={dashboard:['Dashboard','Today at a glance','M3 12l9-8 9 8M5 10v10h14V10'],register:['Register patient','Enter new patient details','M12 5v14M5 12h14'],queue:["Today's queue",'Live list for each doctor','M4 6h16M4 12h16M4 18h10'],patients:['Patients','All registered patients','M16 11a4 4 0 10-8 0M4 20a8 8 0 0116 0'],assign:['Appointments','Assign patients to doctors','M5 4h14v16H5zM9 2v4M15 2v4M5 10h14'],doctors:['Doctors','Add and manage doctors','M12 3v8M8 7h8M5 21v-4a4 4 0 014-4h6a4 4 0 014 4v4'],reports:['Reports & backup','Summary, export and backup','M5 20V10M12 20V4M19 20v-8'],about:['About hospital','Contact, timings and services','M12 8h.01M11 12h1v5h1M12 3a9 9 0 100 18 9 9 0 000-18z']};
+$('#nav').innerHTML=Object.entries(views).map(([k,v])=>`<button type="button" data-go="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${v[2]}"/></svg>${v[0]}</button>`).join('');
+function go(k){$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===k));$('#title').textContent=views[k][0];$('#sub').textContent=views[k][1];render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2400)}
+function tick(){const n=new Date();$('#time').textContent=n.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});$('#date').textContent=n.toLocaleDateString([], {weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+tick();setInterval(tick,30000);
+const doc=id=>doctors.find(d=>d.id===id);
+const nextId=()=>'AAR-'+String(patients.reduce((m,p)=>Math.max(m,+p.id.slice(4)),0)+1).padStart(4,'0');
+const stCls=s=>s==='Completed'?'o':s==='In consultation'?'':s==='Waiting'?'w':'e';
+const status=p=>p.appt?p.appt.status:'Unassigned';
+function book(p,did,date,time){const n=patients.filter(x=>x.appt&&x.appt.doctorId===did&&x.appt.date===date&&x!==p).length+1;p.appt={doctorId:did,date,time,token:n,status:'Waiting'}}
+const docOpts=(blank)=>(blank?'<option value="">Assign later</option>':'<option value="">Select doctor</option>')+doctors.map(d=>`<option value="${d.id}">${esc(d.name)} – ${esc(d.spec)}</option>`).join('');
+
+function renderExtra(){
+ const dt=$('#qd').value||today(),day=patients.filter(p=>p.appt&&p.appt.date===dt),un=patients.filter(p=>!p.appt&&p.date===dt);
+ let h=doctors.map(d=>{const L=day.filter(p=>p.appt.doctorId===d.id).sort((a,b)=>a.appt.token-b.appt.token),open=L.filter(p=>p.appt.status!=='Completed').length;
+  return `<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px"><h3 style="margin:0">${esc(d.name)} <small style="font:500 13px Figtree,sans-serif;color:var(--muted)">${esc(d.spec)}${d.room?' · '+esc(d.room):''}</small></h3><span class="pill ${open?'w':'o'}">${open} waiting</span></div>`+(L.length?`<div class="wrap"><table><tbody>${L.map(p=>`<tr><td><b>#${p.appt.token}</b></td><td>${esc(p.name)}<br><small style="color:var(--muted)">${p.id} · ${esc(p.appt.time)}</small></td><td><span class="pill ${stCls(p.appt.status)}">${p.appt.status}</span></td><td style="white-space:nowrap"><button class="sm" data-act="call" data-id="${p.id}">Call in</button> <button class="sm" data-act="done" data-id="${p.id}">Done</button> <button class="sm" data-act="print" data-id="${p.id}">Print</button> <button class="sm" data-act="msg" data-id="${p.id}">Message</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No patients for this day.</div>')+'</div>'}).join('');
+ if(!doctors.length)h='<div class="card empty">No doctors added yet. <button class="sm" type="button" data-go="doctors">Add a doctor</button></div>';
+ if(un.length)h+=`<div class="card"><h3>Waiting for a doctor</h3>${un.map(p=>`<div class="mq"><span><b>${esc(p.name)}</b> <small style="color:var(--muted)">${p.id}</small></span><button class="sm" data-act="assignp" data-id="${p.id}">Assign doctor</button></div>`).join('')}</div>`;
+ $('#qbody').innerHTML=h;
+ const t=patients.filter(p=>p.date===today());
+ $('#rstats').innerHTML=[[t.length,'Registered today'],[t.filter(p=>p.type==='Emergency').length,'Emergency today'],[patients.filter(p=>p.appt&&p.appt.status==='Completed'&&p.appt.date===today()).length,'Consulted today'],[patients.length,'All patients']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ $('#rtypes').innerHTML=['OPD','Emergency','Admission'].map(k=>`<div class="mq"><span>${k}</span><b>${t.filter(p=>p.type===k).length}</b></div>`).join('')}
+function printQueue(){const dt=$('#qd').value||today();$('#pslip').innerHTML=`<div class="ph"><div><b class="pb">AAROGYAM</b><div>OPD list &middot; ${esc(dt)}</div></div></div>`+doctors.map(d=>{const L=patients.filter(p=>p.appt&&p.appt.date===dt&&p.appt.doctorId===d.id).sort((a,b)=>a.appt.token-b.appt.token);return `<h3 class="pt" style="text-align:left">${esc(d.name)} (${esc(d.spec)})</h3><table>${L.length?L.map(p=>`<tr><td>#${p.appt.token}</td><td>${esc(p.name)} (${esc(p.age)}/${esc(p.gender)})</td><td>${p.id}</td><td>${esc(p.appt.time)}</td><td>${p.appt.status}</td></tr>`).join(''):'<tr><td>No patients</td></tr>'}</table>`}).join('');window.print()}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Downloaded '+name)}
+function render(){renderExtra();
+ // dashboard
+ const tp=patients.filter(p=>p.date===today());
+ $('#stats').innerHTML=[[tp.length,'Registered today'],[patients.length,'Total patients'],[doctors.length,'Doctors on roll'],[patients.filter(p=>status(p)==='Waiting').length,'Waiting now']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ $('#queue').innerHTML=doctors.length?doctors.map(d=>{const c=patients.filter(p=>p.appt&&p.appt.doctorId===d.id&&p.appt.date===today()&&p.appt.status!=='Completed').length;return `<div class="mq"><span><b>${esc(d.name)}</b><br><small style="color:var(--muted)">${esc(d.spec)}</small></span><span class="pill ${c?'w':''}">${c} in queue</span></div>`}).join(''):'<div class="empty">No doctors added yet.</div>';
+ $('#recent').innerHTML=patients.length?patients.slice(-5).reverse().map(p=>`<div class="mq"><span><b>${esc(p.name)}</b><br><small style="color:var(--muted)">${p.id} · ${esc(p.type)}</small></span><span class="pill ${stCls(status(p))}">${status(p)}</span></div>`).join(''):'<div class="empty">No patients yet. Register the first patient to get started.</div>';
+ // selects
+ const keep=$('#pd').value;$('#pd').innerHTML=docOpts(true);$('#pd').value=keep;const hh=doctors.length?'':'<span style="color:var(--bad)">No doctors added yet.</span> <button type="button" class="sm" data-go="doctors">Add a doctor first</button>';$('#dhint').innerHTML=hh;$('#ahint').innerHTML=hh;
+ $('#ad').innerHTML=docOpts(false);
+ $('#ap').innerHTML='<option value="">Select patient</option>'+patients.map(p=>`<option value="${p.id}">${p.id} – ${esc(p.name)}</option>`).join('');
+ // patients table
+ const q=$('#ps').value.toLowerCase(),f=$('#pf').value;
+ const list=patients.filter(p=>(!q||(p.name+p.id+p.phone).toLowerCase().includes(q))&&(!f||status(p)===f)).slice().reverse();
+ $('#ptb').innerHTML=list.length?list.map(p=>`<tr><td>${p.id}<br><small style="color:var(--muted)">OPD ${opdS(p)}</small></td><td><b>${esc(p.name)}</b><br><small style="color:var(--muted)">${esc(p.age)} yrs · ${esc(p.gender)}${p.blood?' · '+esc(p.blood):''}</small>${p.complaint?`<br><small style="color:var(--muted)">${esc(p.complaint)}</small>`:''}</td><td>${esc(p.phone)}</td><td><span class="pill ${p.type==='Emergency'?'e':''}">${esc(p.type)}</span></td><td>${p.appt&&doc(p.appt.doctorId)?esc(doc(p.appt.doctorId).name):'—'}</td><td><span class="pill ${stCls(status(p))}">${status(p)}</span></td><td style="white-space:nowrap"><button class="sm" data-act="print" data-id="${p.id}">Print slip</button> <button class="sm" data-act="slip" data-id="${p.id}">OPD slip</button> <button class="sm" data-act="msg" data-id="${p.id}">Message</button> <button class="sm" data-act="next" data-id="${p.id}" ${p.appt?'':'disabled'}>Next status</button> <button class="sm del" data-act="del" data-id="${p.id}">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No patients match. Use “Register patient” to add one.</td></tr>';
+ // appointments
+ const ap=patients.filter(p=>p.appt).sort((a,b)=>(b.appt.date+b.appt.time).localeCompare(a.appt.date+a.appt.time));
+ $('#atb').innerHTML=ap.length?ap.map(p=>`<tr><td>#${p.appt.token}</td><td>${esc(p.name)}<br><small style="color:var(--muted)">${p.id}</small></td><td>${doc(p.appt.doctorId)?esc(doc(p.appt.doctorId).name):'—'}</td><td>${p.appt.date} ${p.appt.time}</td><td><span class="pill ${stCls(p.appt.status)}">${p.appt.status}</span></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No appointments yet.</td></tr>';
+ // doctors
+ $('#dgrid').innerHTML=doctors.length?doctors.map(d=>{const c=patients.filter(p=>p.appt&&p.appt.doctorId===d.id).length;return `<div class="doc"><div class="av">${esc(d.name.replace(/^Dr\.?\s*/i,'').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase())}</div><h3>${esc(d.name)}</h3><p><b>${esc(d.spec)}</b>${d.qual?' · '+esc(d.qual):''}</p><p>${esc(d.time||'Timings not set')}${d.room?' · '+esc(d.room):''}</p>${d.phone?`<p>${esc(d.phone)}</p>`:''}<div class="q"><span class="pill">${c} patients</span><button class="sm del" data-act="deldoc" data-id="${d.id}">Remove</button></div></div>`}).join(''):'<div class="card empty" style="grid-column:1/-1">No doctors added yet. Use the form above.</div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id;
+ if(b.dataset.act==='next'){const p=patients.find(x=>x.id===id),o=['Waiting','In consultation','Completed'];p.appt.status=o[(o.indexOf(p.appt.status)+1)%3];save();render()}
+ if(b.dataset.act==='call'||b.dataset.act==='done'){const p=patients.find(x=>x.id===id);p.appt.status=b.dataset.act==='call'?'In consultation':'Completed';save();render()}
+ if(b.dataset.act==='assignp'){go('assign');$('#ap').value=id}
+ if(b.dataset.act==='print')printSlip(patients.find(x=>x.id===id));
+ if(b.dataset.act==='slip')openSlip(patients.find(x=>x.id===id));
+ if(b.dataset.act==='msg')openMsg(patients.find(x=>x.id===id));
+ if(b.dataset.act==='del'&&confirm('Delete this patient record?')){patients=patients.filter(x=>x.id!==id);save();render();toast('Patient deleted')}
+ if(b.dataset.act==='deldoc'&&confirm('Remove this doctor? Their appointments will become unassigned.')){patients.forEach(p=>{if(p.appt&&p.appt.doctorId===id)delete p.appt});doctors=doctors.filter(d=>d.id!==id);save();render();toast('Doctor removed')}});
+$('#pform').addEventListener('submit',e=>{e.preventDefault();
+ const p={id:nextId(),name:$('#pn').value.trim(),age:$('#pa').value,gender:$('#pg').value,phone:$('#pp').value.trim(),blood:$('#pb').value,emergency:$('#pe').value.trim(),address:$('#pad').value.trim(),type:$('#pt').value,complaint:$('#pc').value.trim(),date:today(),opd:patients.filter(x=>x.date===today()).reduce((m,x)=>Math.max(m,x.opd||0),0)+1};
+ if($('#pd').value)book(p,$('#pd').value,today(),new Date().toTimeString().slice(0,5));
+ patients.push(p);save();e.target.reset();toast(`${p.name} registered as ${p.id}`);if(p.appt){go('patients');notify(p)}else if(doctors.length){go('assign');$('#ap').value=p.id;toast('Patient saved. Now choose a doctor and time.')}else{go('doctors');toast('Patient saved. Add a doctor first, then assign from Appointments.')}});
+$('#aform').addEventListener('submit',e=>{e.preventDefault();const p=patients.find(x=>x.id===$('#ap').value);book(p,$('#ad').value,$('#adt').value,$('#atm').value);save();toast(`Token #${p.appt.token} issued to ${p.name}`);e.target.reset();$('#adt').value=today();render();notify(p)});
+$('#dform').addEventListener('submit',e=>{e.preventDefault();const n=doctors.reduce((m,d)=>Math.max(m,+d.id.slice(1)),0)+1;doctors.push({id:'D'+n,name:$('#dn').value.trim(),spec:$('#ds').value.trim(),qual:$('#dq').value.trim(),phone:$('#dp').value.trim(),time:$('#dt').value.trim(),room:$('#dr').value.trim()});save();e.target.reset();render();toast('Doctor added')});
+$('#ps').addEventListener('input',render);$('#pf').addEventListener('change',render);
+$('#theme').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'});
+$('#adt').value=today();
+$('#mt').addEventListener('input',()=>cur&&updLinks());$('#mclose').addEventListener('click',closeMsg);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeMsg()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMsg()});
+$('#mcopy').addEventListener('click',()=>{const t=$('#mt');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}toast('Message copied')});
+$('#msend').addEventListener('click',async()=>{try{await sendSms(cur);toast('SMS sent to '+cur.phone);closeMsg()}catch(e){toast(e.message)}});
+$('#mslip').addEventListener('click',()=>openSlip(cur));$('#sclose').addEventListener('click',closeSlip);$('#smodal').addEventListener('click',e=>{if(e.target.id==='smodal')closeSlip()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSlip()});
+$('#sshare').addEventListener('click',async()=>{try{const f=new File([slipBlob],'OPD-'+cur.id+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'AAROGYAM OPD slip'});else toast('Sharing is not supported here. Download the image instead.')}catch(e){}});
+$('#mprint').addEventListener('click',()=>printSlip(cur));$('#sprint').addEventListener('click',()=>printSlip(cur));
+$('#qd').value=today();$('#qd').addEventListener('change',render);$('#qprint').addEventListener('click',printQueue);
+$('#gs').addEventListener('keydown',e=>{if(e.key==='Enter'){$('#ps').value=e.target.value;$('#pf').value='';e.target.value='';e.target.blur();go('patients')}});
+const keys={n:'register',q:'queue',p:'patients',a:'assign',d:'doctors',h:'dashboard',r:'reports'};
+document.addEventListener('keydown',e=>{const t=e.target.tagName;if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(t)){e.preventDefault();$('#gs').focus()}else if(e.altKey&&keys[e.key.toLowerCase()]){e.preventDefault();go(keys[e.key.toLowerCase()])}});
+$('#rcsv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',h=['ID','OPD','Registered','Name','Age','Gender','Phone','Blood','Address','Visit type','Complaint','Doctor','Appt date','Appt time','Token','Status'];
+ const rows=patients.map(p=>[p.id,opdS(p),p.date,p.name,p.age,p.gender,p.phone,p.blood,p.address,p.type,p.complaint,p.appt&&doc(p.appt.doctorId)?doc(p.appt.doctorId).name:'',p.appt?p.appt.date:'',p.appt?p.appt.time:'',p.appt?p.appt.token:'',status(p)].map(q).join(','));
+ dl('aarogyam-patients-'+today()+'.csv','\uFEFF'+[h.map(q).join(',')].concat(rows).join('\r\n'),'text/csv')});
+$('#rbak').addEventListener('click',()=>dl('aarogyam-backup-'+today()+'.json',JSON.stringify({doctors,patients}),'application/json'));
+$('#rres').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.doctors)||!Array.isArray(j.patients))throw 0;if(confirm('Replace current data with this backup?')){doctors=j.doctors;patients=j.patients;save();render();toast('Backup restored')}}catch(x){toast('This is not a valid backup file')}e.target.value=''};r.readAsText(f)});
+go('dashboard');
+</script>
+</body>
+</html>
